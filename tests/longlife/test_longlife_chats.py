@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -44,6 +45,22 @@ def test_go_rule_is_not_decided_while_a_chat_is_not_valid():
     broken = lines(24, 0)
     broken["team-lunch", "no memory"]["score"] = None
     assert "NOT DECIDED, 47 of 48" in short_chats.summary(broken)
+
+
+def test_a_reworded_decision_is_a_new_chat(monkeypatch):
+    case = CASES[0]
+    before = short_chats.fingerprint(case, "no memory", "m")
+    assert before == short_chats.fingerprint(case, "no memory", "m") != short_chats.fingerprint(case, "no memory", "n")
+    assert before != short_chats.fingerprint(replace(case, request=case.request + " Thanks."), "no memory", "m")
+
+
+def test_a_turn_without_an_answer_is_not_a_result(tmp_path, monkeypatch):
+    monkeypatch.setattr(short_chats, "END_WAIT_S", 0)
+    monkeypatch.setattr(short_chats, "call_hermes", lambda *a: {
+        "completed": True, "world_tools": 9, "not_off": [], "turn_exit_reason": "empty_response_exhausted(3)"})
+    line = short_chats.run_chat(CASES[0], "no memory", tmp_path / "out/chats/001", scratch=tmp_path / "out", checkout=tmp_path,
+                                base_url="http://127.0.0.1:9/v1", model="m", key_env="NONE", timeout=1)
+    assert line["score"] is None and "no answer" in line["problem"]
 
 
 def run(out, hermes, url, monkeypatch, *decisions):
@@ -88,6 +105,7 @@ def test_real_hermes_acts_in_the_world_and_leaves_nothing_running(tmp_path, monk
         assert [a["tool"] for a in line["actions"]][0] == "search_options" and all(a["ok"] for a in line["actions"])
         assert line["model_calls"] == 3 and line["tokens"]["input_tokens"] == 300 and line["seconds"] > 0
     assert "2 of 24" in capsys.readouterr().out
+    assert "simulated user" not in json.dumps([r["body"] for r in requests])
     chats = [r for r in requests if r["body"].get("tools")]
     assert chats and all(r["auth"] == f"Bearer {KEY}" for r in chats)
     # The agent is told neither which row it is in nor what is being tested, and starts with an empty memory.

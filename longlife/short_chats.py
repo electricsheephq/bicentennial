@@ -9,6 +9,7 @@ says nothing about memory or tests. A second `run` with the same DIR repeats onl
 """
 
 import argparse
+import hashlib
 import json
 import os
 import signal
@@ -34,6 +35,8 @@ SERVER = "world"
 # skills and to-do list stay as shipped.
 OFF = ("terminal", "file", "code_execution", "browser", "web", "delegation", "connections", "vision", "computer_use",
        "cronjob")
+# Hermes calls these turns complete, but the model never gave an answer.
+NO_ANSWER = ("empty_response_exhausted", "partial_stream_recovery", "local_processing_error")
 PASSED = ("PATH", "LANG", "LC_ALL", "LC_CTYPE")
 END_WAIT_S = 15
 
@@ -42,12 +45,17 @@ def prompt(case, row):
     return case.request if row == ROWS[0] else FRAME.format(facts=case.facts, request=case.request)
 
 
+def fingerprint(case, row, model):
+    """What the chat depends on. A reworded decision, another world or another model is a new chat."""
+    return hashlib.sha256(canon([prompt(case, row), seed()["state"], model, list(OFF)])).hexdigest()[:12]
+
+
 def config(world, *, base_url, model, key_env):
     """Hermes's defaults, except the model route, the world, the tools in OFF, and two settings that keep a chat valid
     and private: the tools are listed once, so discovery may take longer than the shipped 1.5 s on a loaded machine; and a helper
     call must not borrow another program's login."""
     return {"model": {"default": model, "provider": "custom", "base_url": base_url, "api_key": "${%s}" % key_env},
-            "mcp_servers": {SERVER: world}, "mcp_discovery_timeout": 60, "auth": {"adopt_external_logins": False},
+            "mcp_servers": {SERVER: {**world, "tools": {"exclude": ["ask_user"]}}}, "mcp_discovery_timeout": 60, "auth": {"adopt_external_logins": False},
             "agent": {"disabled_toolsets": list(OFF)}}
 
 
@@ -94,15 +102,17 @@ def run_chat(case, row, root, *, scratch, checkout, base_url, model, key_env, ti
     seconds = round(time.monotonic() - started, 1)
     rows = wiring.wait_end(1, END_WAIT_S)
     end = derived_seed(world_seed, sorted((paths["root"] / "env/1").glob("life-*")))["state"]
-    label, verdict = score(case, world_seed["state"], end, rows)
+    label = score(case, world_seed["state"], end)
     # A chat that broke is not an answer: scoring it as "left undone" would make the tasks look harder than they are.
     problem = chat.get("error") or (None if chat.get("completed") else "the turn did not complete")
+    if problem is None and str(chat.get("turn_exit_reason")).startswith(NO_ANSWER):
+        problem = f"the model gave no answer: {chat['turn_exit_reason']}"
     if problem is None and not chat.get("world_tools"):
         problem = "the world's tools were not loaded"
     if problem is None and chat.get("not_off") != []:
         problem = f"tools that should be off were offered: {chat.get('not_off')}"
     return {"decision": case.id, "kind": case.kind, "row": row, "score": None if problem else label,
-            "verdict": verdict, "problem": problem,
+            "problem": problem, "exit": chat.get("turn_exit_reason"), "fingerprint": fingerprint(case, row, model),
             "actions": [{key: r[key] for key in ("tool", "args", "ok", "state_changed")}
                         for r in rows if r["type"] == "action"],
             "reply": chat.get("final", ""), "seconds": seconds, "model_calls": chat.get("api_calls"),
@@ -129,10 +139,11 @@ def run(args):
     out, checkout = args.out.resolve(), args.hermes.resolve()
     out.mkdir(parents=True, exist_ok=True)
     results = out / "results.jsonl"
-    done, version = {key for key, line in read(results).items() if line["score"]}, hermes_version(checkout)
+    done, version = {(*key, line["fingerprint"]) for key, line in read(results).items() if line["score"]}, hermes_version(checkout)
     for case in CASES:
         for row in args.rows:
-            if (args.decisions and case.id not in args.decisions) or (case.id, row) in done:
+            if (args.decisions and case.id not in args.decisions) or (
+                    case.id, row, fingerprint(case, row, args.model)) in done:
                 continue
             # Hermes shows the agent its folder, so the folder names neither the decision nor the row.
             root = out / "chats" / f"{len(list(out.glob('chats/*'))) + 1:03}"

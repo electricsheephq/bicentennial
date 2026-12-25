@@ -8,7 +8,7 @@ Reads {"text", "cwd", "tool_prefix", "off"} on stdin and writes one JSON line on
 import json
 import sys
 
-COUNTS = ("api_calls", "input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "total_tokens")
+COUNTS = ("turn_exit_reason", "api_calls", "input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "total_tokens")
 
 
 def main():
