@@ -1,10 +1,12 @@
 # Project status
 
-**Reconciled on 17 November 2026 (UTC).** Each line below is checked against the repository and its
+**25 December 2026: the plan changed.** The plan and its dates are in [ROADMAP.md](../ROADMAP.md). The fresh-seed follow-up named below was lost before it finished: its working state is gone, no score was read and none will be reported. The pilot is dropped and the board is frozen. The rest of this page is the state on 18 November 2026.
+
+**Reconciled on 18 November 2026 (UTC).** Each line below is checked against the repository and its
 issues on that date. A line that is older than the newest result it names is out of date: trust the result.
 
 This page reports state only. The plan, what comes next and in what order, is
-[ROADMAP.md](../ROADMAP.md): its "Now" section and its release rows are the canonical plan.
+[ROADMAP.md](../ROADMAP.md): its section "The plan" is the canonical plan.
 
 ## In one sentence
 
@@ -21,8 +23,8 @@ links its newest result or source.
 - **Kit tags** (released versions of the developer kit, as git tags): `v0.1`, the kit, released
   1 November, and `v0.2`, the developer loop, released 2 November. Newest result:
   [v0.2 developer loop results](../results/v0.2-dev-loop/README.md).
-- **Main** (the default branch, where every merged change lands): at reconcile time, main was at
-  `0dabe3c0`, which is also the follow-up's run commit; main moves on with every merge after that. Newest
+- **Main** (the default branch, where every merged change lands): the follow-up's run commit was
+  `0dabe3c0`; main moves on with every merge. Newest
   change at reconcile time: the follow-up's run tools under
   [results/followup/run](../results/followup/run/README.md).
 - **The developer tier** (the tiers a developer runs on their own system: signals, never certificates):
@@ -39,13 +41,13 @@ links its newest result or source.
   and the fresh-seed follow-up, an exploratory run
   ([declaration](../results/followup/DECLARATION.md),
   [#394](https://github.com/electricsheephq/bicentennial/issues/394)): its declaration merged
-  15 November, its seed draw and task lists were posted on that issue on 17 November, and its 36 arms
-  began that day. Its results have not been read.
+  15 November, its seed draw and task lists were posted on that issue on 17 November, and all 36 first
+  attempts ran on 17 and 18 November. Its reruns were interrupted on
+  18 November, and its working state was later lost.
 - **Sealed boards** (the only runs that can certify a system: a season board, or a delta board on a new GA
   release, each only at its pre-registered powered size): none has run. The first is the v1.0 Board,
-  season 1. It follows the Pilot, the board-track step after the validity work, whose first bar will not
-  run before December, and it has no date until that bar has run. Source: the Pilot and v1.0 Board rows
-  of [ROADMAP.md](../ROADMAP.md).
+  season 1. The pilot is dropped and the board is
+  frozen; neither has a date ([ROADMAP.md](../ROADMAP.md)).
 
 ## Rules in force
 

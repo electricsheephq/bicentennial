@@ -6,7 +6,7 @@ A full run is a generated *life* of about 200 sessions in one evolving world. Th
 
 **The claim Bicentennial has to earn with results:** memory measured inside a real agent harness across a life, judged on actions, covering governance (forgetting, consent, standing rules), with a fast diagnostic loop for developers. It claims no firstness, no multimodal novelty, and no superiority for any system before the results exist.
 
-> **Status, 17 November 2026 (UTC):** pre-pilot (the Pilot has not started); Milestone 1 and validity rounds 1 and 2 are published, the fresh-seed follow-up is running, and nothing is certified.\
+> **Status, 25 December 2026 (UTC): re-planned.** Results come first: LCM-X's first score, then one long life in a single chat with real compactions. The sealed board and certification are frozen, and the pilot and the Scoring Veto Panel are dropped, so the parts of this page about them describe a design that nothing has been certified under.\
 > Each proof plane's state, with its newest result, is on [the project status page](docs/project-status.md); the plan is in [`ROADMAP.md`](ROADMAP.md).
 
 ## The capability map
@@ -86,13 +86,14 @@ Follow [Run Ring 0 on your system](docs/developers/ring0.md) for requirements, p
 - [`docs/developers/ring0.md`](docs/developers/ring0.md): run the v0.1 developer kit from a source checkout.
 - [`VISION.md`](VISION.md): what Bicentennial is for, and where it goes.
 - [`docs/DESIGN.md`](docs/DESIGN.md): the design (v2.3).
+- [`docs/REFERENCES.md`](docs/REFERENCES.md): a link for every prior work the design and the roadmap name.
 - [`prereg/PREREG-v0.5.md`](prereg/PREREG-v0.5.md): the pre-registration (the superseded v0 to v0.4 are kept beside it). It is the only normative source for frozen quantities.
 - [`docs/DECISIONS-v2.md`](docs/DECISIONS-v2.md): the decisions of design v2.0 to v2.3, which the other documents cite as DV1-DV48 (DV42 decided in v2.1, DV47 added in v2.2, DV48 in v2.3).
 - [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md): the binding requirements the design answers to, with how v2.0 meets each changed one.
 - [`docs/REVIEW-SUMMARY.md`](docs/REVIEW-SUMMARY.md): the adversarial reviews and what they changed.
 - [`docs/genres/`](docs/genres/): the life generators, G1 software partner and G2 personal assistant.
 - [`docs/project-status.md`](docs/project-status.md): where each proof plane stands, with its reconcile date.
-- [`ROADMAP.md`](ROADMAP.md): releases, the site and the leaderboard.
+- [`ROADMAP.md`](ROADMAP.md): the plan, its dates and what happened to the old one.
 - [`spikes/`](spikes/): the feasibility spikes that come before the build.
 
 ## Credibility rules
@@ -100,12 +101,13 @@ Follow [Run Ring 0 on your system](docs/developers/ring0.md) for requirements, p
 - Full-tier seeds and answer keys are held out and sealed.
 - No target is set on any system's scores. Difficulty is frozen from controls only, and valid zeros are published, all-zero rows included.
 - The benchmark is maintained alongside [LCM-X](https://github.com/electricsheephq/lcm-x), a memory system that will be one of the systems tested. Firewall rules apply:
+  - since 25 December 2026 the benchmark's own maintainers may run LCM-X as a developer run, labelled so and with no claim of rank ([DV49](docs/DECISIONS-v2.md)); any certified result still needs LCM-X's own lane;
   - the benchmark never tunes, patches or advises on LCM-X;
   - LCM-X improves only through outputs every registered system gets on equal terms: the public packs, Ring 1 results, Ring 2 bits and published cards;
   - LCM-X's developers never see held-out seeds or keys;
   - LCM-X at its last release before the public generator runs on every board, to detect tuning to the public lives;
   - LCM-X gets the same configuration budget as every other system.
-- A Scoring Veto Panel of agents, from model families outside the authoring family, the judges', the tested systems' and any in the LCM-X lane registry, reviews the map, the verdicts and the gates before each freeze, from the first freeze after its families are chosen; a freeze needs valid reviews from at least two of them. A blocking finding from any one family blocks the freeze until the mechanical evidence it names clears it, or the rule reverts to its last frozen version. The panel holds the veto over scoring alone: the owner waived the external human reviewer in writing on 2026-10-31 ([recorded on lcm-x #1964](https://github.com/electricsheephq/lcm-x/issues/1964#issuecomment-6539072295)).
+- (Dropped on 25 December 2026, with the pilot; the frozen design said:) A Scoring Veto Panel of agents, from model families outside the authoring family, the judges', the tested systems' and any in the LCM-X lane registry, reviews the map, the verdicts and the gates before each freeze, from the first freeze after its families are chosen; a freeze needs valid reviews from at least two of them. A blocking finding from any one family blocks the freeze until the mechanical evidence it names clears it, or the rule reverts to its last frozen version. The panel holds the veto over scoring alone: the owner waived the external human reviewer in writing on 2026-10-31 ([recorded on lcm-x #1964](https://github.com/electricsheephq/lcm-x/issues/1964#issuecomment-6539072295)).
 
 ## Licence
 - **Code:** Apache-2.0 ([`LICENSE`](LICENSE)).
