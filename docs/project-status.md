@@ -1,10 +1,12 @@
 # Project status
 
+**25 December 2026: the plan changed.** The plan and its dates are in [ROADMAP.md](../ROADMAP.md). The fresh-seed follow-up named below was lost before it finished: its working state is gone, no score was read and none will be reported. The pilot is dropped and the board is frozen. The rest of this page is the state on 18 November 2026.
+
 **Reconciled on 18 November 2026 (UTC).** Each line below is checked against the repository and its
 issues on that date. A line that is older than the newest result it names is out of date: trust the result.
 
 This page reports state only. The plan, what comes next and in what order, is
-[ROADMAP.md](../ROADMAP.md): its "Now" section and its release rows are the canonical plan.
+[ROADMAP.md](../ROADMAP.md): its section "The plan" is the canonical plan.
 
 ## In one sentence
 

@@ -6,7 +6,7 @@ A full run is a generated *life* of about 200 sessions in one evolving world. Th
 
 **The claim Bicentennial has to earn with results:** memory measured inside a real agent harness across a life, judged on actions, covering governance (forgetting, consent, standing rules), with a fast diagnostic loop for developers. It claims no firstness, no multimodal novelty, and no superiority for any system before the results exist.
 
-> **Status, 17 November 2026 (UTC):** pre-pilot (the Pilot has not started); Milestone 1 and validity rounds 1 and 2 are published, the fresh-seed follow-up is running, and nothing is certified.\
+> **Status, 25 December 2026 (UTC): re-planned.** Results come first: LCM-X's first score, then one long life in a single chat with real compactions. The sealed board and certification are frozen and the pilot is dropped, so the parts of this page about them describe a design that nothing has been certified under.\
 > Each proof plane's state, with its newest result, is on [the project status page](docs/project-status.md); the plan is in [`ROADMAP.md`](ROADMAP.md).
 
 ## The capability map
@@ -101,6 +101,7 @@ Follow [Run Ring 0 on your system](docs/developers/ring0.md) for requirements, p
 - Full-tier seeds and answer keys are held out and sealed.
 - No target is set on any system's scores. Difficulty is frozen from controls only, and valid zeros are published, all-zero rows included.
 - The benchmark is maintained alongside [LCM-X](https://github.com/electricsheephq/lcm-x), a memory system that will be one of the systems tested. Firewall rules apply:
+  - since 25 December 2026 the benchmark's own maintainers may run LCM-X as a developer run, labelled so and with no claim of rank; any certified result still needs LCM-X's own lane;
   - the benchmark never tunes, patches or advises on LCM-X;
   - LCM-X improves only through outputs every registered system gets on equal terms: the public packs, Ring 1 results, Ring 2 bits and published cards;
   - LCM-X's developers never see held-out seeds or keys;

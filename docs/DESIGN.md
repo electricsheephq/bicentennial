@@ -118,7 +118,7 @@ The Phase 0 survey covered six families and about 300 benchmarks and methods, in
 
   Bicentennial aims to measure them together: memory inside a real harness across a life, judged on actions, covering governance, with a fast diagnostic loop. That is a claim to earn from results. Bicentennial claims no firstness, no multimodal novelty and no superiority over any benchmark or system before its results exist. Its results are a capability map (§3), not one number. Long horizons, streams and embodied lives are on the roadmap (§11), outside the claim. Each ingredient is credited below.
 
-**Other memory leaderboards.** The Agent Memory Leaderboard (AML) is a competitor. It runs Textual, Coding and Multimodal tracks, through Add and Search endpoints that each system exposes. Bicentennial's difference is the claim above, and it has to be earned. DolphinBench, built by Mem0, also scores what an agent does with its tools after a long history. ROADMAP's section "How Bicentennial differs from other memory benchmarks" lists the design differences and where DolphinBench is ahead.
+**Other memory leaderboards.** The Agent Memory Leaderboard (AML) is a competitor. It runs Textual, Coding and Multimodal tracks, through Add and Search endpoints that each system exposes. Bicentennial's difference is the claim above, and it has to be earned. DolphinBench, built by Mem0, also scores what an agent does with its tools after a long history. ROADMAP's section "How it differs from other benchmarks" lists the design differences and where DolphinBench is ahead.
 
 Bicentennial builds on prior work rather than around it. It borrows, with credit:
 - generator-first ground truth with validity intervals and as-of questions (Ground Truth First; also MemSim, the GoodAI LTM benchmark);
@@ -833,7 +833,7 @@ Image-profile items use the same typed envelopes, exact or structured first (§1
 
 **Judges.** An LLM judge is used only for the free-text remainder, expected to be under 15% of items.
 - Every judged comparison runs under two pinned judges from different families, neither used by any tested agent.
-- Rankings are reported under both, because in prior work the judge choice alone reversed a ranking (Ground Truth First, in [REFERENCES.md](REFERENCES.md): at 9 weeks its hybrid system led full history under one judge and trailed it under the other).
+- Rankings are reported under both, because in prior work a lead depended on the judge (Ground Truth First, in [REFERENCES.md](REFERENCES.md): at 9 weeks its hybrid system led full history under one judge, p = 0.039, and not under the other).
 - Each judgement runs three trials with a majority vote and an A/A′ placebo.
 - A shipped validation suite of planted wrong-but-topical answers sets a published false-accept bound.
 - **Judge validation** (DV48): a validation set built from world state, with known labels, per judge and per class, holds false-accept and false-reject each at most 2%. A judge that misses a class bar leaves that class "judge-unvalidated" until a newly pinned judge passes *(pre-reg; PREREG-v0.5 §5)*.
