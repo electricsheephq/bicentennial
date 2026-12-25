@@ -23,8 +23,8 @@ links its newest result or source.
 - **Kit tags** (released versions of the developer kit, as git tags): `v0.1`, the kit, released
   1 November, and `v0.2`, the developer loop, released 2 November. Newest result:
   [v0.2 developer loop results](../results/v0.2-dev-loop/README.md).
-- **Main** (the default branch, where every merged change lands): at reconcile time, main was at
-  `0dabe3c0`, which is also the follow-up's run commit; main moves on with every merge after that. Newest
+- **Main** (the default branch, where every merged change lands): the follow-up's run commit was
+  `0dabe3c0`; main moves on with every merge. Newest
   change at reconcile time: the follow-up's run tools under
   [results/followup/run](../results/followup/run/README.md).
 - **The developer tier** (the tiers a developer runs on their own system: signals, never certificates):
@@ -42,13 +42,12 @@ links its newest result or source.
   ([declaration](../results/followup/DECLARATION.md),
   [#394](https://github.com/electricsheephq/bicentennial/issues/394)): its declaration merged
   15 November, its seed draw and task lists were posted on that issue on 17 November, and all 36 first
-  attempts ran on 17 and 18 November. Reruns are under way, and its reading is on 19 November.
+  attempts ran on 17 and 18 November. Its reruns were interrupted on
+  18 November, and its working state was later lost.
 - **Sealed boards** (the only runs that can certify a system: a season board, or a delta board on a new GA
   release, each only at its pre-registered powered size): none has run. The first is the v1.0 Board,
-  season 1. It follows the Pilot, the board-track step after the validity work. The roadmap's estimates,
-  both of low confidence, are a first bar no later than 19 December 2026 and the board in late January
-  2027; the board gets a firm date only after that bar has run. Source: the Pilot and v1.0 Board rows of
-  [ROADMAP.md](../ROADMAP.md).
+  season 1. The pilot is dropped and the board is
+  frozen; neither has a date ([ROADMAP.md](../ROADMAP.md)).
 
 ## Rules in force
 
