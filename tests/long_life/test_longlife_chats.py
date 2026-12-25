@@ -14,10 +14,10 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # longlife/ is outside the installed package
 
-from fake_model import fake_model
-
 from longlife import short_chats
 from longlife.cases import CASES, CONTROL
+
+from .fake_model import fake_model
 
 HERMES = os.environ.get("LONGLIFE_HERMES")
 KEY = "not-a-real-key-5309"
