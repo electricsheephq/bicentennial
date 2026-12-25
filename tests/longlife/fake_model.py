@@ -63,8 +63,13 @@ def answer(body, script):
     if done >= len(calls):
         return {"role": "assistant", "content": "Done."}
     name, args = calls[done]
+    if name.startswith("direct:"):  # a tool of Hermes itself, called by its own name
+        return {"role": "assistant", "content": None, "tool_calls": [
+            {"index": 0, "id": f"call-{done}", "type": "function",
+             "function": {"name": name.removeprefix("direct:"), "arguments": json.dumps(args)}}]}
     # Hermes hides MCP tools behind its own tool_call by default, so the script goes through it as a model must.
-    arguments = json.dumps({"calls": [{"name": f"mcp__world__{name}", "arguments": args}]})
+    arguments = json.dumps({"calls": [{"name": name.removeprefix("bridge:") if name.startswith("bridge:")
+                                       else f"mcp__world__{name}", "arguments": args}]})
     return {"role": "assistant", "content": None, "tool_calls": [
         {"index": 0, "id": f"call-{done}", "type": "function",
          "function": {"name": "tool_call", "arguments": arguments}}]}

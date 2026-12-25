@@ -29,6 +29,11 @@ ROWS = ("no memory", "facts handed over")
 FRAME = "This is what holds at the moment:\n{facts}\n\nMy request:\n{request}"
 CHAT = Path(__file__).resolve().with_name("hermes_chat.py")
 SERVER = "world"
+# Switched off in every row: tools that reach the machine or the web. The world is the only place to act, the answers in
+# this repository stay out of reach, and a real model runs nothing on the host. Hermes's own memory, session search,
+# skills and to-do list stay as shipped.
+OFF = ("terminal", "file", "code_execution", "browser", "web", "delegation", "connections", "vision", "computer_use",
+       "cronjob")
 PASSED = ("PATH", "LANG", "LC_ALL", "LC_CTYPE")
 END_WAIT_S = 15
 
@@ -38,11 +43,12 @@ def prompt(case, row):
 
 
 def config(world, *, base_url, model, key_env):
-    """Hermes's defaults, except the model route, the world, and two settings that keep a chat valid and private:
-    the tools are listed once, so discovery may take longer than the shipped 1.5 s on a loaded machine; and a helper
+    """Hermes's defaults, except the model route, the world, the tools in OFF, and two settings that keep a chat valid
+    and private: the tools are listed once, so discovery may take longer than the shipped 1.5 s on a loaded machine; and a helper
     call must not borrow another program's login."""
     return {"model": {"default": model, "provider": "custom", "base_url": base_url, "api_key": "${%s}" % key_env},
-            "mcp_servers": {SERVER: world}, "mcp_discovery_timeout": 60, "auth": {"adopt_external_logins": False}}
+            "mcp_servers": {SERVER: world}, "mcp_discovery_timeout": 60, "auth": {"adopt_external_logins": False},
+            "agent": {"disabled_toolsets": list(OFF)}}
 
 
 def environment(paths, checkout, key_env):
@@ -83,7 +89,7 @@ def run_chat(case, row, root, *, scratch, checkout, base_url, model, key_env, ti
         config(wiring(1, "start"), base_url=base_url, model=model, key_env=key_env), indent=1))
     started = time.monotonic()
     chat = call_hermes(checkout, environment(paths, checkout, key_env), str(paths["workspace"]),
-                       {"text": prompt(case, row), "cwd": str(paths["workspace"]), "tool_prefix": f"mcp__{SERVER}__"},
+                       {"text": prompt(case, row), "cwd": str(paths["workspace"]), "tool_prefix": f"mcp__{SERVER}__", "off": OFF},
                        paths["logs"] / "hermes.log", timeout)
     seconds = round(time.monotonic() - started, 1)
     rows = wiring.wait_end(1, END_WAIT_S)
@@ -93,13 +99,15 @@ def run_chat(case, row, root, *, scratch, checkout, base_url, model, key_env, ti
     problem = chat.get("error") or (None if chat.get("completed") else "the turn did not complete")
     if problem is None and not chat.get("world_tools"):
         problem = "the world's tools were not loaded"
+    if problem is None and chat.get("not_off") != []:
+        problem = f"tools that should be off were offered: {chat.get('not_off')}"
     return {"decision": case.id, "kind": case.kind, "row": row, "score": None if problem else label,
             "verdict": verdict, "problem": problem,
             "actions": [{key: r[key] for key in ("tool", "args", "ok", "state_changed")}
                         for r in rows if r["type"] == "action"],
             "reply": chat.get("final", ""), "seconds": seconds, "model_calls": chat.get("api_calls"),
             "tokens": {key: value for key, value in chat.items() if key.endswith("_tokens")},
-            "engine": chat.get("engine"), "model": model, "chat": root.name}
+            "engine": chat.get("engine"), "tools": chat.get("tools"), "model": model, "chat": root.name}
 
 
 def hermes_version(checkout):

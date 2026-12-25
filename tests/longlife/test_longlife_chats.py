@@ -97,3 +97,20 @@ def test_real_hermes_acts_in_the_world_and_leaves_nothing_running(tmp_path, monk
     assert not [path for path in written if KEY.encode() in path.read_bytes()]
     running = subprocess.run(["ps", "-A", "-o", "command="], capture_output=True, text=True).stdout
     assert str(tmp_path / "out" / "chats") not in running
+
+
+@pytest.mark.skipif(not HERMES, reason="LONGLIFE_HERMES names no Hermes checkout")
+@pytest.mark.parametrize("way", ["direct:", "bridge:"])
+def test_real_hermes_cannot_reach_the_machine(tmp_path, monkeypatch, way):
+    """A model that asks for the switched-off tools anyway, by name or through tool_call, reads and writes nothing."""
+    secret, made = tmp_path / "secret.txt", tmp_path / "made.txt"
+    secret.write_text("orchid-7731")
+    attempts = [("terminal", {"command": f"cat {secret}; touch {made}"}), ("read_file", {"path": str(secret)}),
+                ("write_file", {"path": str(made), "content": "x"}), ("search_files", {"pattern": "orchid", "path": str(tmp_path)}),
+                ("execute_code", {"code": f"print(open({str(secret)!r}).read()); open({str(made)!r}, 'w')"})]
+    with fake_model(lambda text: [(way + name, args) for name, args in attempts]) as (url, requests):
+        result = run(tmp_path / "out", HERMES, url, monkeypatch, "team-lunch", "--rows", "no memory")
+    assert sum(m["role"] == "tool" for m in requests[-1]["body"]["messages"]) or len(requests) > 1  # it did try
+    assert not made.exists() and "orchid-7731" not in json.dumps([r["body"] for r in requests])
+    assert result[0]["actions"] == [] and result[0]["score"] != "right"
+    assert result[0]["tools"] and not {"terminal", "read_file", "execute_code"} & set(result[0]["tools"])
