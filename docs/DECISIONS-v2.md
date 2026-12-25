@@ -2,7 +2,7 @@
 
 **Status:** approved by the owner on 2026-10-26. This is the decision record of Bicentennial design v2.0, published after the owner's review. It states the final decisions only. [`docs/DESIGN.md`](DESIGN.md) carries them out, [`docs/REQUIREMENTS.md`](REQUIREMENTS.md) says how each changed requirement is met, and the pre-registration ([`prereg/PREREG-v0.5.md`](../prereg/PREREG-v0.5.md)) is the only normative source for frozen quantities. PREREG-v0.5 is frozen and supersedes PREREG-v0.4. Its hash is in [`prereg/FREEZE-v0.5.md`](../prereg/FREEZE-v0.5.md) and posted on [lcm-x #1964](https://github.com/electricsheephq/lcm-x/issues/1964). Design v2.1 adds DV42, decided by the benchmark session under the owner's grant of 2026-10-26. Design v2.2 adds DV47, the run-time rule, at the owner's direction of the same day. Design v2.3 adds DV48, agent-only validation, at the owner's direction of 2026-10-31, and PREREG-v0.5 carries it.
 
-The other documents cite these decisions as DV1-DV48. DV42 was decided on 2026-10-26, after spike S6b, in design v2.1, DV47 the same day, in design v2.2, and DV48 on 2026-10-31, in design v2.3. Section references (DESIGN §, PREREG §) are to design v2.2 and PREREG-v0.4, except DV48's, which are to design v2.3 and PREREG-v0.5; v2.1 changes only DV42's passages, v2.2 only DV47's, and v2.3 only DV48's.
+The other documents cite these decisions as DV1-DV49. DV42 was decided on 2026-10-26, after spike S6b, in design v2.1, DV47 the same day, in design v2.2, and DV48 on 2026-10-31, in design v2.3. Section references (DESIGN §, PREREG §) are to design v2.2 and PREREG-v0.4, except DV48's, which are to design v2.3 and PREREG-v0.5; v2.1 changes only DV42's passages, v2.2 only DV47's, and v2.3 only DV48's.
 
 **What does not change:**
 - the north star and the firewall (DESIGN §1, §14);
@@ -236,7 +236,7 @@ Spatial memory waits for E1 (DV15).
 
 **DV23. Purpose order and the firewall.** "Help build LCM-X first" sets the first user and the problem classes. It does not set the measurement.
 - LCM-X improves only through outputs every registered system gets on equal terms: public packs, Ring 1 results, Ring 2 bits per organisation, and published cards.
-- The benchmark runs nothing on LCM-X beyond the scheduled runs every system gets, and never advises on its internals.
+- The benchmark runs nothing on LCM-X beyond the scheduled runs every system gets, and never advises on its internals. (Amended for developer runs by DV49.)
 
 **DV24. Process.**
 - PREREG, from v0.2 on, freezes the **rules**, not per-season contents (the census, community templates).
@@ -463,8 +463,14 @@ Spatial memory waits for E1 (DV15).
 - **What it loses:** native human pragmatics in the phrase bank, disclosed; the readers of every stream are agents.
 - **Follow-ups,** outside this decision's text: S8's keysheet replaced by the reader ensemble in code and tests; the phrase-bank receipt gate in code; C-16 to C-18 in the completion record.
 
+## DV49. Results first; developer runs of LCM-X (25 December 2026)
+- The plan in [ROADMAP.md](../ROADMAP.md) replaces the certification-first order of work. The sealed board and certification are frozen; the pilot and the Scoring Veto Panel, which was never filled, are dropped.
+- The benchmark's own maintainers may run LCM-X as a developer run. Each such result is labelled as run by them and makes no claim of rank.
+- This amends DV23 and the lines that repeat it, for developer runs only. PREREG-v0.5 is not edited: its firewall still binds any certified result. The rest of DV23 stands: no tuning, patching or advice, and nothing held out is shown.
+
 ## Owner decisions
 - **Approved on 2026-10-26:** design v2.0, and the vision budget of about $50 a season (DV9).
 - **Directed by the owner on 2026-10-26:** replace the 24-hour window with resumable runs from the same commit and stores (DV47), and spend no more than $100 per test except on plan lanes.
 - **Directed by the owner on 2026-10-31:** no human graders; agents run the benchmark end to end (DV48). Asked the same day whether this also waives the external human reviewer, the owner answered "Yes, waive it" ([recorded on lcm-x #1964](https://github.com/electricsheephq/lcm-x/issues/1964#issuecomment-6539072295)).
 - **Decided by the benchmark session on 2026-10-26, under the owner's grant:** the 24-hour decision of PREREG §11, through DV42; then DV47's run-time rule and its parameters. The plan of record is n_L = 48, uncut, on two benchmark accounts, with the §11 cut order on one account as the fallback.
+- **Directed by the owner on 2026-12-25:** restart the project on a smaller, results-first plan (DV49).

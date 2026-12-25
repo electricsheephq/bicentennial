@@ -102,11 +102,13 @@ It must be hard for every system, including LCM-X, whose team commissioned it. �
 
 ## 2. What the field already measures, and what it does not
 
+[REFERENCES.md](REFERENCES.md) gives a link for every work this section names.
+
 The Phase 0 survey covered six families and about 300 benchmarks and methods, including the critic pass (`survey/SYNTHESIS.md`, `survey/TABLE.md`). It found:
 
 - The popular conversational boards no longer separate systems. LoCoMo's ceiling is set by wrong gold labels, and LongMemEval-S fits in a context window.
 - Harness, reader and judge choices move scores more than memory architecture does.
-- Full context wins until the history is far beyond the window, and rankings change with history length and tenure. One 2026 study shows a tenure crossover, but it holds only under its primary judge, which is itself a warning about judged scoring.
+- Full context wins until the history is far beyond the window, and rankings change with history length and tenure. One 2026 study (Ground Truth First, in [REFERENCES.md](REFERENCES.md)) finds that architecture rankings change between 3 and 9 weeks of tenure, but at 9 weeks whether its hybrid system or full history scores higher depends on which judge scores it, which is itself a warning about judged scoring.
 - What stays hard: aggregation over many events, ordered near-duplicates, two-hop supersession, implicit constraints, and acting on what was retrieved.
 - Each ingredient below exists somewhere:
   - memory probes scored against generator gold inside unmodified production harnesses, under dirty process faults;
@@ -116,7 +118,7 @@ The Phase 0 survey covered six families and about 300 benchmarks and methods, in
 
   Bicentennial aims to measure them together: memory inside a real harness across a life, judged on actions, covering governance, with a fast diagnostic loop. That is a claim to earn from results. Bicentennial claims no firstness, no multimodal novelty and no superiority over any benchmark or system before its results exist. Its results are a capability map (§3), not one number. Long horizons, streams and embodied lives are on the roadmap (§11), outside the claim. Each ingredient is credited below.
 
-**Other memory leaderboards.** The Agent Memory Leaderboard (AML) is a competitor. It runs Textual, Coding and Multimodal tracks, through Add and Search endpoints that each system exposes. Bicentennial's difference is the claim above, and it has to be earned. DolphinBench, built by Mem0, also scores what an agent does with its tools after a long history. ROADMAP's section "How Bicentennial differs from other memory benchmarks" lists the design differences and where DolphinBench is ahead.
+**Other memory leaderboards.** The Agent Memory Leaderboard (AML) is a competitor. It runs Textual, Coding and Multimodal tracks, through Add and Search endpoints that each system exposes. Bicentennial's difference is the claim above, and it has to be earned. DolphinBench, built by Mem0, also scores what an agent does with its tools after a long history. ROADMAP's section "How it differs from other benchmarks" says where DolphinBench is ahead.
 
 Bicentennial builds on prior work rather than around it. It borrows, with credit:
 - generator-first ground truth with validity intervals and as-of questions (Ground Truth First; also MemSim, the GoodAI LTM benchmark);
@@ -831,7 +833,7 @@ Image-profile items use the same typed envelopes, exact or structured first (§1
 
 **Judges.** An LLM judge is used only for the free-text remainder, expected to be under 15% of items.
 - Every judged comparison runs under two pinned judges from different families, neither used by any tested agent.
-- Rankings are reported under both, because in prior work the judge choice alone reversed a ranking.
+- Rankings are reported under both, because in prior work a lead depended on the judge (Ground Truth First, in [REFERENCES.md](REFERENCES.md): at 9 weeks its hybrid system led full history under one judge, p = 0.039, and not under the other).
 - Each judgement runs three trials with a majority vote and an A/A′ placebo.
 - A shipped validation suite of planted wrong-but-topical answers sets a published false-accept bound.
 - **Judge validation** (DV48): a validation set built from world state, with known labels, per judge and per class, holds false-accept and false-reject each at most 2%. A judge that misses a class bar leaves that class "judge-unvalidated" until a newly pinned judge passes *(pre-reg; PREREG-v0.5 §5)*.
@@ -1445,7 +1447,7 @@ A cut that leaves a season below certification's powered size (§7.7) means no c
   - If LCM-X alone fails bar 1, that is reported as a finding and never triggers a redesign keyed to LCM-X.
 - **Purpose order.** "Help build LCM-X first" sets the first user and the problem classes. It does not set the measurement.
   - LCM-X improves only through outputs every registered system gets on equal terms: public packs, Ring 1 results, Ring 2 bits per organisation, and published cards (§9.1, §10).
-  - The benchmark session runs nothing on LCM-X beyond the scheduled runs every system gets, and never advises on its internals.
+  - The benchmark session runs nothing on LCM-X beyond the scheduled runs every system gets, and never advises on its internals. (Since 25 December 2026 labelled developer runs are allowed: DV49.)
   - The acceptance bar (§9.3) is shown on the benchmark team's own baseline, never on LCM-X.
 - **Approval and veto.** The benchmark session approves the design and each PREREG freeze, and each freeze hash is posted on #1964 (§16).
   - A Scoring Veto Panel of agents (C-18) reviews each freeze candidate on a fixed checklist (DV48). The self-serving construction test, which this design first required of every adversarial review until a reviewer exists, is on that checklist permanently. A blocking finding from any one panel family blocks the freeze, and it clears only with the mechanical evidence it names, or by reverting the rule to the previous frozen version. A freeze needs valid reviews from at least two panel families, which are listed with their models before any review and never removed for their findings. A blocking finding raised in any run stands; a rerun never clears it. The panel's rule binds from the first freeze after C-18 is filled, and from PREREG-v1 at the latest. Until then no scoring veto exists: every freeze before that, PREREG-v0.5's included, keeps the interim rule, under which every adversarial review of the design tests for self-serving construction, and the benchmark session's approval decides.
