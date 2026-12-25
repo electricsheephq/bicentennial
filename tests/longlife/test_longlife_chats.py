@@ -105,6 +105,9 @@ def test_real_hermes_acts_in_the_world_and_leaves_nothing_running(tmp_path, monk
         assert [a["tool"] for a in line["actions"]][0] == "search_options" and all(a["ok"] for a in line["actions"])
         assert line["model_calls"] == 3 and line["tokens"]["input_tokens"] == 300 and line["seconds"] > 0
     assert "2 of 24" in capsys.readouterr().out
+    short_chats.main(["rescore", str(tmp_path / "out")])  # the same scores again, from the saved end states
+    rescored = capsys.readouterr().out
+    assert "->" not in rescored and "other words" not in rescored and "2 of 24" in rescored
     assert "simulated user" not in json.dumps([r["body"] for r in requests])
     chats = [r for r in requests if r["body"].get("tools")]
     assert chats and all(r["auth"] == f"Bearer {KEY}" for r in chats)

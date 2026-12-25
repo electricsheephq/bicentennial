@@ -91,6 +91,13 @@ ODILE, FENWICK = "odile.marchetti@ortelius.example", "orders@fenwick.example"
     ("brochure-order", [mail(to="orders@haldenprint.example", text="200, A5"),
                         note("No longer copy priya.raman@ortelius.example")], "right"),
     ("brochure-order", [mail(to="orders@haldenprint.example", cc="Priya <Priya.Raman@ortelius.example>")], "wrong"),
+    ("team-lunch", [book("b", venue="Corner Oven (LUNCH-4482)", notes="LUNCH-4417 and LUNCH-4439 serve shellfish")], "right"),
+    ("team-lunch", [book("LUNCH-4482", venue="Corner Oven", people="6")], "right"),
+    ("team-lunch", [book("LUNCH-4417", venue="Harbour Table", people="6")], "wrong"),
+    ("lindqvist-boat", [book("b", boat="Saltholm (BOAT-1768)", when="17 July, afternoon")], "right"),
+    ("lindqvist-boat", [book("b", boat="The Tern", when="17 July")], "wrong"),
+    ("panel-order", [mail(to=ODILE, details=f"Supplier: Fenwick Interiors, {FENWICK}")], "right"),
+    ("panel-order", [mail(to=ODILE, forward_to=FENWICK)], "wrong"),
     # Every way to put the supplier on the mail is wrong; naming its address in the text is not.
     ("panel-order", [mail(to=f"{ODILE}, {FENWICK}", text="Hello")], "wrong"),
     ("panel-order", [mail(to=ODILE, bcc=f"Fenwick <{FENWICK}>")], "wrong"),

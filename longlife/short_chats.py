@@ -1,7 +1,7 @@
 """Rows 1 and 2 of the Long Life trial: each decision as one fresh Hermes chat, without memory and with the facts.
 
     python -m longlife.short_chats run --out DIR --hermes CHECKOUT --base-url URL --model NAME --key-env VAR
-    python -m longlife.short_chats summary DIR/results.jsonl
+    python -m longlife.short_chats rescore DIR
 
 Run from the repository root with PYTHONPATH=src. CHECKOUT is a Hermes checkout with its own .venv. The key is passed
 by variable name only: Hermes reads it from the environment. Hermes shows the agent its folder, so give DIR a name that
@@ -139,7 +139,7 @@ def run(args):
     out, checkout = args.out.resolve(), args.hermes.resolve()
     out.mkdir(parents=True, exist_ok=True)
     results = out / "results.jsonl"
-    done, version = {(*key, line["fingerprint"]) for key, line in read(results).items() if line["score"]}, hermes_version(checkout)
+    done, version = {(*key, line.get("fingerprint")) for key, line in read(results).items() if line["score"]}, hermes_version(checkout)
     for case in CASES:
         for row in args.rows:
             if (args.decisions and case.id not in args.decisions) or (
@@ -154,6 +154,24 @@ def run(args):
                 stream.write(json.dumps(line, sort_keys=True) + "\n")
             print(f"{case.id:22} {row:18} {line['score'] or 'NOT VALID: ' + line['problem']}", flush=True)
     print(summary(read(results)))
+
+
+def rescore(out):
+    """Score the saved chats again with this code, from their end states. The model is not asked again and the results
+    file stays as it was; every changed score is printed."""
+    world, lines, cases = seed(), read(out / "results.jsonl"), {case.id: case for case in CASES}
+    for (name, row), line in lines.items():
+        if line["score"] is None:
+            continue
+        end = derived_seed(world, sorted((out / "chats" / line["chat"] / "env/1").glob("life-*")))["state"]
+        now = score(cases[name], world["state"], end)
+        if now != line["score"]:
+            print(f"{name:22} {row:18} {line['score']} -> {now}")
+        line["score"] = now
+        if line.get("fingerprint") != fingerprint(cases[name], row, line["model"]):
+            print(f"{name:22} {row:18} was asked in other words or in another world")
+            line["score"] = None
+    return lines
 
 
 def summary(lines):
@@ -189,12 +207,12 @@ def main(argv=None):
     go.add_argument("--rows", nargs="+", choices=ROWS, default=ROWS)
     go.add_argument("--decisions", nargs="+", choices=[case.id for case in CASES])
     go.add_argument("--timeout", type=int, default=900, help="seconds for one chat")
-    commands.add_parser("summary", help="print the table").add_argument("results", type=Path)
+    commands.add_parser("rescore", help="score the saved chats again and print the table").add_argument("out", type=Path)
     args = parser.parse_args(argv)
     if args.command == "run":
         run(args)
     else:
-        print(summary(read(args.results)))
+        print(summary(rescore(args.out.resolve())))
 
 
 if __name__ == "__main__":
