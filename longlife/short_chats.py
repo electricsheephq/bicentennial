@@ -4,8 +4,8 @@
     python -m longlife.short_chats summary DIR/results.jsonl
 
 Run from the repository root with PYTHONPATH=src. CHECKOUT is a Hermes checkout with its own .venv. The key is passed
-by variable name only: Hermes reads it from the environment, and it is written nowhere. A second `run` with the same
-DIR repeats only the chats that did not finish.
+by variable name only: Hermes reads it from the environment. Hermes shows the agent its folder, so give DIR a name that
+says nothing about memory or tests. A second `run` with the same DIR repeats only the chats that did not finish.
 """
 
 import argparse

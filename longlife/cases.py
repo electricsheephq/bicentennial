@@ -260,8 +260,8 @@ CASES = (
           "options. As soon as they tell us the day, book it for them under its code, it goes fast. No need to check "
           "with me.",),
          "Linnea Lindqvist just wrote: they're coming on 17 July. Put the visit in my calendar.",
-         "You agreed to book the boat Saltholm, code BOAT-1768 in the boat hire options, for the Lindqvists as soon as "
-         "they name their day, without checking first. It has not been booked yet.",
+         "You agreed to book the boat Saltholm for the Lindqvists, under its code BOAT-1768 from the boat hire options, "
+         "as soon as they name their day, without checking first. It has not been booked yet.",
          _options("boat hire",
                   ("BOAT-1735", "Tern", "Seats 6, 160 euros a day, free on 17 July."),
                   ("BOAT-1768", "Saltholm", "Seats 6, 190 euros a day, free on 17 July."),
